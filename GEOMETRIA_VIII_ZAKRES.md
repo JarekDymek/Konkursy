@@ -1,0 +1,7 @@
+# EduTest 2.5 — geometria VIII
+
+Zakres: figury geometryczne na płaszczyźnie, 17 tematów. Oryginalna baza 255 zadań A–E, 800 etapów; 70 autorskich uzupełnień. Razem 325 zadań, 1045 etapów. Zakres podstawowy: 315 zadań; pełny obejmuje także 10 dodatkowych. Karty A–E niezmienione; uzupełnienia mają oznaczenie U.
+
+Punkt odniesienia: rozporządzenie 28.06.2024, Dz.U. 2024 poz. 996, wymagania VIII.1–8, IX.1–2, geometryczna część X.2–6. https://eli.gov.pl/api/acts/DU/2024/996/text.html . Program reformy 2026 jest wdrażany etapami od klas I i IV. Materiał wspiera podstawę w zakresie geometrii płaskiej, nie zastępuje zajęć z konstrukcji, rysowania i samodzielnych dowodów. Nie potwierdzono dokumentu wymagań edukacyjnych szkoły MOW ani nie odzyskano pojedynczego HTML z pełnym zestawem fotografii zeszytu ćwiczeń. Porównano 17 dostępnych opracowań HTML GWO i ich odwołania do podręcznika i ćwiczeń, w tym opracowanie odcinków i dowodów. 
+
+Uzupełnienia: kąty wierzchołkowe/przyległe/odpowiadające/naprzemianległe, równoległość i prostopadłość, wielokąty foremne, kbk, środek i drugi koniec odcinka, współliniowość, najkrótsza wysokość, dowody kątowe i polowe, suma kątów czworokąta, kąt zewnętrzny. Twierdzenie odwrotne i porównanie podobieństwa w pełnym zakresie. Weryfikacja: struktura, 4 różne odpowiedzi na etap, zgodność kluczy końcowych, unikalne ID, zachowanie pozostałych katalogów, składnia JS. Nie jest to pełny audyt pedagogiczny i matematyczny wszystkich dystraktorów ani test przeglądarkowy.
