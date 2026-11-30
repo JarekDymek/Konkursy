@@ -58,7 +58,7 @@ const task = document.querySelector('#task');
 const progress = document.querySelector('#progress');
 const content = document.querySelector('#content');
 const menu = document.querySelector('#menu');
-let deck, position, index, completed, mistakes, order, retry, firstTry, attempts;
+let deck, position, index, completed, missedStages, retry, firstTry, attempts;
 let topic = '', size = '10';
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -110,7 +110,8 @@ function start(items) {
 }
 function nextTask() {
   completed = [];
-  mistakes = index = 0;
+  missedStages = new Set();
+  index = 0;
   stage();
 }
 function history() {
@@ -121,29 +122,27 @@ function history() {
 function stage() {
   const item = deck[position];
   const [question, choices, hint, note] = item.steps[index];
-  let missed = false;
   task.innerHTML = math(item.p);
   progress.textContent = `Zadanie ${position + 1}/${deck.length} · etap ${index + 1}/${item.steps.length}`;
-  order = shuffle([0,1,2,3]);
+  const order = shuffle([0,1,2,3]);
   content.innerHTML = `${history()}<h2 id="question" tabindex="-1">${math(question)}</h2>
     <div class="options">${order.map((choice,i) => `<button type="button" data-answer="${choice}">${'ABCD'[i]}. ${math(choices[choice])}</button>`).join('')}</div>
-    <p id="feedback" role="status"></p><div class="actions" id="actions"></div>`;
+    <p id="feedback" role="status"></p><div class="actions" id="actions">${backButton(index > 0)}</div>`;
+  bindBack();
   const buttons = [...content.querySelectorAll('[data-answer]')];
   const feedback = document.querySelector('#feedback');
   for (const button of buttons) button.onclick = () => {
     if (button.dataset.answer !== '0') {
-      missed = true;
-      mistakes++;
+      missedStages.add(index);
       button.classList.add('bad');
       button.disabled = true;
       feedback.innerHTML = math('Spróbuj ponownie. ' + hint);
       return;
     }
-    attempts++;
-    if (!missed) firstTry++;
     buttons.forEach(answer => { answer.disabled = true; });
     button.classList.add('good');
     completed.push(note);
+    document.querySelector('#back').hidden = false;
     feedback.innerHTML = '✓ ' + math(note);
     const next = document.createElement('button');
     next.type = 'button';
@@ -156,11 +155,28 @@ function stage() {
   window.scrollTo(0,0);
   document.querySelector('#question').focus({preventScroll:true});
 }
+function backButton(visible) {
+  return `<button type="button" id="back"${visible ? '' : ' hidden'}>Cofnij etap</button>`;
+}
+function bindBack() {
+  document.querySelector('#back').onclick = () => {
+    index = completed.length > index ? index : index - 1;
+    completed.length = index;
+    stage();
+  };
+}
 function solved() {
-  if (mistakes) retry.push(deck[position]);
   progress.textContent = `Zadanie ${position + 1}/${deck.length} · rozwiązane`;
-  content.innerHTML = `${history()}<div class="actions"><button id="next" class="primary" type="button">${position + 1 < deck.length ? 'Następne zadanie' : 'Podsumowanie'}</button></div>`;
-  document.querySelector('#next').onclick = () => { position++; if (position < deck.length) nextTask(); else summary(); };
+  content.innerHTML = `${history()}<div class="actions">${backButton(true)}<button id="next" class="primary" type="button">${position + 1 < deck.length ? 'Następne zadanie' : 'Podsumowanie'}</button></div>`;
+  bindBack();
+  document.querySelector('#next').onclick = () => {
+    attempts += completed.length;
+    firstTry += completed.length - missedStages.size;
+    if (missedStages.size) retry.push(deck[position]);
+    position++;
+    if (position < deck.length) nextTask();
+    else summary();
+  };
   document.querySelector('#next').focus();
 }
 function summary() {
