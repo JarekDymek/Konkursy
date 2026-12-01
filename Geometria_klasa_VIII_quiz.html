@@ -106,16 +106,16 @@ function nextTask() {
 }
 function history() {
   return completed.length
-    ? `<div class="history"><h3>Zatwierdzone kroki</h3><ol>${completed.map(line => `<li>${math(line)}</li>`).join('')}</ol></div>`
+    ? `<div class="history"><h3>Zatwierdzone kroki</h3><ol style="list-style:none;padding-left:0">${completed.map((line, i) => `<li><strong>${deck[position].id}.${i + 1}</strong> ${math(line)}</li>`).join('')}</ol></div>`
     : '';
 }
 function stage() {
   const item = deck[position];
   const [question, choices, , note] = item.steps[index];
   task.innerHTML = math(item.p);
-  progress.textContent = `Zadanie ${item.id} · etap ${index + 1}/${item.steps.length}`;
+  progress.textContent = `Zadanie ${item.id} · pytanie ${item.id}.${index + 1} · etap ${index + 1}/${item.steps.length}`;
   const order = shuffle([0,1,2,3]);
-  content.innerHTML = `${item.diagram || ''}${history()}<h2 id="question" tabindex="-1">${math(question)}</h2>
+  content.innerHTML = `${item.diagram || ''}${history()}<h2 id="question" tabindex="-1">${item.id}.${index + 1} ${math(question)}</h2>
     <div class="options">${order.map((choice,i) => `<button type="button" data-answer="${choice}">${'ABCD'[i]}. ${math(choices[choice])}</button>`).join('')}</div>
     <p id="feedback" role="status"></p><div class="actions" id="actions">${backButton(index > 0)}</div>`;
   bindBack();
