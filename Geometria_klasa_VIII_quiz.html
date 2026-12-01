@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c30">
+<title>Figury geometryczne na płaszczyźnie · klasa VIII</title>
+<style>
+:root {color-scheme:dark; font: 17px/1.45 system-ui,sans-serif; background:#101c30; color:#f0f6ff}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:1160px; margin:auto; padding:0 clamp(12px,4vw,42px) 24px}
+.top {position:sticky; top:0; z-index:1; padding:10px 0 12px; background:#101c30; border-bottom:1px solid #456080}
+.toolbar {display:flex; align-items:center; justify-content:space-between; gap:12px; color:#c3d6ef}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(1.55rem,3.2vw,2.65rem); line-height:1.3; margin-top:8px; overflow-wrap:anywhere}
+h2 {font-size:clamp(1.23rem,2.35vw,1.85rem); margin:12px 0}
+h3 {font-size:1rem; color:#cee3fa}
+#task {color:#ffdc86}
+#content {padding-top:14px}
+.history {background:#162b42; border-left:3px solid #69d0a3; border-radius:5px; padding:9px 12px; margin:0 0 12px}
+.history ol {margin:3px 0 0; padding-left:1.5em}
+.history li {padding:2px 0; overflow-wrap:anywhere}
+.options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+button,select {font:inherit; min-height:44px; padding:8px 12px; border:1px solid #6885a8; border-radius:8px; background:#223a56; color:#f0f6ff}
+button {cursor:pointer; font-weight:650}
+button:focus-visible,select:focus-visible {outline:3px solid #ffda78; outline-offset:2px}
+button:hover:not(:disabled) {background:#305175}
+.options button {min-height:56px; text-align:left; font-size:clamp(1rem,1.8vw,1.35rem)}
+button:disabled {cursor:default; opacity:.8}
+.options .bad {background:#572939; border-color:#fc9eac}
+.options .good {background:#164b36; border-color:#85dfb3; opacity:1}
+.primary {background:#ffdb85; border-color:#ffdb85; color:#102036}
+.primary:hover:not(:disabled) {background:#ffedb8}
+#feedback {margin-top:9px; color:#ffdba5}
+.actions {display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.controls {display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:16px}
+label {display:grid; gap:4px}
+.frac {display:inline-flex; flex-direction:column; align-items:stretch; text-align:center; vertical-align:middle; line-height:1.04; margin:0 .11em; min-width:.65em}
+.frac span:first-child {border-bottom:.075em solid; padding:0 .1em .07em}
+.frac span:last-child {padding:.07em .1em 0}
+@media(max-width:570px){.options{grid-template-columns:1fr}.toolbar{font-size:.87rem}.toolbar button{padding:4px 8px}.history{font-size:.93rem}.history li{padding:1px 0}}
+.diagram{display:block;width:min(280px,70vw);height:auto;margin:0 auto 6px}
+.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:7px;margin-top:12px}.topic-list button{text-align:left}.top h1{font-size:clamp(1.38rem,3vw,2.4rem)}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="toolbar"><p id="progress">Klasa VIII</p><button id="menu" type="button" hidden>Menu</button></div>
+  <h1 id="task" tabindex="-1">Figury geometryczne na płaszczyźnie</h1>
+</header>
+<section id="content"></section>
+</main>
+<script id="bank" type="application/json">[["Kąty i boki trójkąta","Czworokąty – kąty i pola","Pola i przystawanie trójkątów","Twierdzenie Pitagorasa – pola kwadratów","Obliczanie długości boków","Zastosowania praktyczne – drabina i droga","Prostokąt i romb","Trapez","Trójkąt równoramienny","Promień i cięciwa okręgu","Przekątna kwadratu","Wysokość trójkąta równobocznego","Trójkąt 45°, 45°, 90°","Trójkąt 30°, 60°, 90°","Odcinki w układzie współrzędnych","Dowodzenie w geometrii","Powtórzenie wiadomości"],[{"id":"01","topic":0,"p":"W trójkącie ABC kąt A ma 48°, a kąt B ma 67°. Oblicz kąt C i wskaż najdłuższy bok.","steps":[["Której własności użyjesz do obliczenia kąta C?",["Suma kątów trójkąta wynosi 180°.","Suma wynosi 90°.","Suma wynosi 270°.","Suma wynosi 360°."],null,"Suma kątów trójkąta wynosi 180°."],["Ile ma kąt C?",["65°","55°","67°","115°"],null,"∠C = 180° − 48° − 67° = 65°."],["Który bok jest najdłuższy? Uzasadnij.",["AC, leży naprzeciw kąta B.","AB, leży naprzeciw kąta C.","BC, leży naprzeciw kąta A.","Wszystkie boki są równe."],null,"AC, leży naprzeciw kąta B."]]},{"id":"02","topic":1,"p":"Równoległobok ma bok długości 12 cm, wysokość do tego boku 5 cm i jeden kąt 68°. Wyznacz kąt sąsiedni i pole.","steps":[["Ile wynosi suma dwóch kątów sąsiednich?",["180°","90°","270°","360°"],null,"180°"],["Ile ma kąt sąsiedni do kąta 68°?",["112°","68°","102°","118°"],null,"180° − 68° = 112°."],["Jak obliczysz pole?",["12 · 5 = 60 cm²","12 · 5 : 2 = 30 cm²","12 + 5 = 17 cm²","2 · (12 + 5) = 34 cm²"],null,"12 · 5 = 60 cm²"]]},{"id":"03","topic":2,"p":"Prostokąt ABCD o bokach 9 cm i 4 cm przecięto wzdłuż przekątnej AC. Uzasadnij przystawanie powstałych trójkątów i oblicz pole jednego z nich.","steps":[["Które trzy pary odcinków są równe?",["AB = CD, BC = DA, AC = CA","AB = BC, CD = DA, AC = CA","AB = AC, BC = CD, DA = CA","AB = CD, BC = AC, DA = CA"],null,"AB = CD, BC = DA, AC = CA"],["Jaką cechę przystawania stosujesz?",["Bok–bok–bok","Kąt–kąt–kąt","Równe obwody","Równość jednego boku"],null,"Bok–bok–bok"],["Ile wynosi pole jednego trójkąta?",["18 cm²","36 cm²","13 cm²","26 cm²"],null,"P = 9 · 4 : 2 = 18 cm²."]]},{"id":"04","topic":3,"p":"Kwadraty zbudowane na przyprostokątnych mają pola 25 cm² i 144 cm². Oblicz pole kwadratu na przeciwprostokątnej i jej długość.","steps":[["Jak zależą od siebie pola kwadratów?",["Pole największego jest sumą pól dwóch pozostałych.","Pole największego jest ich różnicą.","Pole największego jest ich iloczynem.","Pole największego jest ich średnią."],null,"Pole największego jest sumą pól dwóch pozostałych."],["Ile wynosi pole na przeciwprostokątnej?",["169 cm²","119 cm²","144 cm²","194 cm²"],null,"25 + 144 = 169 cm²."],["Ile wynosi długość przeciwprostokątnej?",["13 cm","12 cm","17 cm","169 cm"],null,"c = √169 cm = 13 cm."]]},{"id":"05","topic":4,"p":"Przeciwprostokątna trójkąta ma 17 cm, a jedna przyprostokątna 8 cm. Oblicz drugą przyprostokątną x.","steps":[["Które równanie wynika z twierdzenia Pitagorasa?",["8² + x² = 17²","17² + 8² = x²","17 − 8 = x","17² − x² = 8"],null,"8² + x² = 17²"],["Ile wynosi x²?",["225","289","353","81"],null,"x² = 289 − 64 = 225."],["Ile wynosi x?",["15 cm","9 cm","16 cm","225 cm"],null,"15 cm"]]},{"id":"06","topic":5,"p":"Drabina długości 10 m opiera się o pionową ścianę na wysokości 8 m. Jak daleko od ściany stoi jej dolny koniec?","steps":[["Który odcinek jest przeciwprostokątną?",["Drabina","Wysokość na ścianie","Odległość od ściany","Żaden z odcinków"],null,"Drabina"],["Jak obliczysz kwadrat odległości od ściany?",["10² − 8²","8² − 10²","10² + 8²","10 − 8"],null,"d² = 100 − 64 = 36."],["Jaka jest odległość dolnego końca od ściany?",["6 m","2 m","18 m","36 m"],null,"6 m"]]},{"id":"07","topic":6,"p":"Prostokąt ma boki 5 cm i 12 cm. Romb ma przekątne 10 cm i 24 cm. Porównaj przekątną prostokąta z bokiem rombu.","steps":[["Ile wynosi przekątna prostokąta?",["13 cm","17 cm","7 cm","169 cm"],null,"d = √(5² + 12²) = 13 cm."],["Jakie przyprostokątne tworzą połówki przekątnych rombu?",["5 cm i 12 cm","10 cm i 24 cm","5 cm i 24 cm","10 cm i 12 cm"],null,"Połówki przekątnych mają 5 cm i 12 cm i są prostopadłe."],["Jaki jest wniosek z porównania?",["Długości są równe, po 13 cm.","Bok rombu jest dłuższy o 13 cm.","Przekątna prostokąta jest krótsza o 5 cm.","Bok rombu ma 17 cm."],null,"Długości są równe, po 13 cm."]]},{"id":"08","topic":7,"p":"Trapez równoramienny ma podstawy 18 cm i 8 cm oraz ramię 13 cm. Oblicz wysokość i pole.","steps":[["Jaka jest pozioma przyprostokątna przy jednym ramieniu?",["5 cm","10 cm","8 cm","13 cm"],null,"(18 − 8) : 2 = 5 cm."],["Ile wynosi wysokość?",["12 cm","13 cm","8 cm","144 cm"],null,"h = √(13² − 5²) = 12 cm."],["Ile wynosi pole trapezu?",["156 cm²","312 cm²","120 cm²","130 cm²"],null,"P = (18 + 8) · 12 : 2 = 156 cm²."]]},{"id":"09","topic":8,"p":"Trójkąt równoramienny ma ramiona po 10 cm i podstawę 12 cm. Oblicz jego wysokość na podstawę i pole.","steps":[["Co wysokość opuszczona na podstawę robi z podstawą?",["Dzieli ją na dwa odcinki po 6 cm.","Dzieli ją na odcinki 4 cm i 8 cm.","Dzieli ją na dwa odcinki po 5 cm.","Nie przecina jej."],null,"Dzieli ją na dwa odcinki po 6 cm."],["Ile wynosi wysokość?",["8 cm","6 cm","4 cm","64 cm"],null,"h = √(10² − 6²) = 8 cm."],["Ile wynosi pole?",["48 cm²","96 cm²","60 cm²","80 cm²"],null,"P = 12 · 8 : 2 = 48 cm²."]]},{"id":"10","topic":9,"p":"Okrąg o środku O ma promień 10 cm. Prostopadła do cięciwy AB poprowadzona z O przecina ją w M. Odległość OM wynosi 6 cm. Oblicz długość AB.","steps":[["Co wynika z tego, że OM jest prostopadły do cięciwy?",["AM = MB","OM = AB","OM = AM","OA = AB"],null,"AM = MB"],["Ile wynosi AM?",["8 cm","4 cm","6 cm","64 cm"],null,"AM = √(10² − 6²) = 8 cm."],["Ile wynosi cała cięciwa AB?",["16 cm","8 cm","12 cm","20 cm"],null,"16 cm"]]},{"id":"11","topic":10,"p":"Kwadrat ma bok 7 cm. Wyznacz dokładną długość jego przekątnej.","steps":[["Jakie boki są przyprostokątnymi w trójkącie utworzonym przez przekątną?",["Dwa sąsiednie boki kwadratu.","Dwa przeciwległe boki kwadratu.","Bok i przekątna.","Dwie przekątne."],null,"Dwa sąsiednie boki kwadratu."],["Ile wynosi kwadrat długości przekątnej?",["98","49","14","196"],null,"d² = 7² + 7² = 98."],["Podaj dokładną długość przekątnej.",["7√2 cm","14 cm","2√7 cm","49√2 cm"],null,"7√2 cm"]]},{"id":"12","topic":11,"p":"Trójkąt równoboczny ma bok 12 cm. Oblicz wysokość i pole.","steps":[["Ile wynosi połowa podstawy?",["6 cm","12 cm","4 cm","3 cm"],null,"6 cm"],["Ile wynosi wysokość?",["6√3 cm","12√3 cm","6 cm","6√2 cm"],null,"h = √(12² − 6²) = √108 = 6√3 cm."],["Ile wynosi pole?",["36√3 cm²","72√3 cm²","18√3 cm²","36 cm²"],null,"P = 12 · 6√3 : 2 = 36√3 cm²."]]},{"id":"13","topic":12,"p":"W trójkącie o kątach 45°, 45° i 90° przeciwprostokątna ma 8√2 cm. Oblicz długości przyprostokątnych i pole.","steps":[["Co wynika z równości kątów ostrych?",["Przyprostokątne są równe.","Przeciwprostokątna jest równa przyprostokątnej.","Jedna przyprostokątna jest dwukrotnie dłuższa.","Wszystkie boki są równe."],null,"Przyprostokątne są równe."],["Ile ma każda przyprostokątna?",["8 cm","4 cm","16 cm","8√2 cm"],null,"8√2 : √2 = 8 cm."],["Ile wynosi pole?",["32 cm²","64 cm²","16 cm²","128 cm²"],null,"32 cm²"]]},{"id":"14","topic":13,"p":"Przeciwprostokątna w trójkącie 30°, 60°, 90° ma 14 cm. Oblicz obie przyprostokątne.","steps":[["Gdzie leży krótsza przyprostokątna?",["Naprzeciw 30°.","Naprzeciw 60°.","Naprzeciw 90°.","Przy kącie 30° i kącie 60° jednocześnie."],null,"Naprzeciw 30°."],["Ile wynosi krótsza przyprostokątna?",["7 cm","14 cm","28 cm","7√3 cm"],null,"14 : 2 = 7 cm."],["Ile wynosi dłuższa przyprostokątna?",["7√3 cm","14√3 cm","7√2 cm","21 cm"],null,"√(14² − 7²) = √147 = 7√3 cm."]]},{"id":"15","topic":14,"p":"Dane są A(−2, 1) i B(4, 9). Oblicz długość AB i współrzędne jego środka.","steps":[["Jakie są bezwzględne różnice współrzędnych x i y?",["6 i 8","2 i 8","6 i 10","4 i 9"],null,"Δx = 4 − (−2) = 6, Δy = 9 − 1 = 8."],["Ile wynosi długość AB?",["10","14","100","8"],null,"AB = √(6² + 8²) = 10."],["Jakie są współrzędne środka odcinka?",["S(1, 5)","S(3, 4)","S(2, 10)","S(1, 4)"],null,"Średnie współrzędnych: S(1, 5)."]]},{"id":"16a","topic":15,"p":"W równoległoboku ABCD poprowadzono przekątną AC. Udowodnij, że trójkąty ABC i CDA są przystające.","steps":[["Zapisz założenie i tezę.",["ABCD jest równoległobokiem. Teza: ABC i CDA są przystające.","ABC i CDA są przystające. Teza: ABCD jest równoległobokiem.","AC = BD. Teza: ABCD jest kwadratem.","AB = BC. Teza: trójkąty są równoboczne."],null,"ABCD jest równoległobokiem. Teza: ABC i CDA są przystające."],["Jakie równości wynikają z własności równoległoboku?",["AB = CD i BC = DA","AB = BC i CD = DA","AB = AC i BC = CD","AC = BD i AB = AC"],null,"AB = CD i BC = DA"],["Który bok jest wspólny dla obu trójkątów?",["AC","AB","BC","BD"],null,"AC = CA, bo to ten sam odcinek."],["Zapisz cechę i wniosek.",["Z cechy bok–bok–bok trójkąty ABC i CDA są przystające.","Z cechy kąt–kąt–kąt trójkąty są przystające.","Wspólny bok sam wystarcza do dowodu.","Równe pola wystarczają do dowodu."],null,"Z cechy bok–bok–bok trójkąty ABC i CDA są przystające."]],"diagram":"<svg class=\"diagram\" viewBox=\"0 0 190 74\" role=\"img\" aria-label=\"Schemat do zadania 16a\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M 21,56 L 139,56\"/><path d=\"M 139,56 L 172,16\"/><path d=\"M 172,16 L 54,16\"/><path d=\"M 54,16 L 21,56\"/><path d=\"M 21,56 L 172,16\"/></g><g fill=\"currentColor\" font-size=\"9\"><text x=\"11\" y=\"66\">A</text><text x=\"143\" y=\"66\">B</text><text x=\"177\" y=\"15\">C</text><text x=\"45\" y=\"13\">D</text></g></svg>"},{"id":"16b","topic":15,"p":"W trójkącie ABC mamy AB = AC. Punkt D jest środkiem BC. Udowodnij, że AD jest prostopadły do BC.","steps":[["Zapisz założenie i tezę.",["AB = AC, D jest środkiem BC. Teza: AD ⟂ BC.","AD ⟂ BC. Teza: AB = AC.","AB = BC, D jest środkiem AC. Teza: AD ⟂ BC.","AD = BC. Teza: D jest środkiem BC."],null,"AB = AC, D jest środkiem BC. Teza: AD ⟂ BC."],["Jakie trzy równości uzasadniają przystawanie ABD i ACD?",["AB = AC, BD = DC, AD = AD","AB = BD, AC = DC, AD = AD","AB = AC, BC = AD, BD = DC","AB = AD, AC = AD, BD = DC"],null,"AB = AC, BD = DC, AD = AD"],["Co wynika z cechy bok–bok–bok dla kątów przy D?",["∠ADB = ∠ADC","∠ADB jest dwa razy większy niż ∠ADC.","∠ADB = 60°","∠ADB = 180°"],null,"∠ADB = ∠ADC"],["Jak kończysz dowód?",["Kąty przy D są równe i sumują się do 180°, więc każdy ma 90°.","Równe kąty zawsze mają po 45°.","Kąty sumują się do 360°, więc każdy ma 180°.","Środek odcinka zawsze tworzy kąt prosty."],null,"Kąty przy D są równe i sumują się do 180°, więc każdy ma 90°."]],"diagram":"<svg class=\"diagram\" viewBox=\"0 0 190 74\" role=\"img\" aria-label=\"Schemat do zadania 16b\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M 94,12 L 23,57\"/><path d=\"M 23,57 L 165,57\"/><path d=\"M 165,57 L 94,12\"/><path d=\"M 94,12 L 94,57\"/></g><g fill=\"currentColor\" font-size=\"9\"><text x=\"90\" y=\"9\">A</text><text x=\"13\" y=\"67\">B</text><text x=\"169\" y=\"67\">C</text><text x=\"91\" y=\"69\">D</text></g></svg>"},{"id":"16c","topic":15,"p":"W prostokącie ABCD poprowadzono obie przekątne. Udowodnij, że AC = BD, korzystając z twierdzenia Pitagorasa.","steps":[["Które trójkąty pozwalają porównać obie przekątne?",["ABC i BAD","ABC i CDA","BAD i DCB","ABC i ABC"],null,"ABC i BAD"],["Zapisz wzory na kwadraty obu przekątnych.",["AC² = AB² + BC², BD² = BA² + AD²","AC² = AB² − BC², BD² = BA² − AD²","AC² = AB² + BD², BD² = BC² + AC²","AC = AB + BC, BD = BA + AD"],null,"AC² = AB² + BC², BD² = BA² + AD²"],["Z czego wynika równość prawych stron?",["AB = BA, a BC = AD jako boki przeciwległe.","AB = BC w każdym prostokącie.","BC = BD w każdym prostokącie.","Obie przekątne są prostopadłe."],null,"AB = BA, a BC = AD jako boki przeciwległe."],["Zapisz wniosek i uzasadnienie ostatniego kroku.",["AC² = BD², a długości są dodatnie, więc AC = BD.","AC² = BD², więc AC = −BD.","AC = BD wynika z równości kątów ostrych.","Równe kwadraty długości dają różne długości."],null,"AC² = BD², a długości są dodatnie, więc AC = BD."]],"diagram":"<svg class=\"diagram\" viewBox=\"0 0 190 74\" role=\"img\" aria-label=\"Schemat do zadania 16c\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M 23,55 L 161,55\"/><path d=\"M 161,55 L 161,15\"/><path d=\"M 161,15 L 23,15\"/><path d=\"M 23,15 L 23,55\"/><path d=\"M 23,55 L 161,15\"/><path d=\"M 161,55 L 23,15\"/></g><g fill=\"currentColor\" font-size=\"9\"><text x=\"13\" y=\"65\">A</text><text x=\"165\" y=\"65\">B</text><text x=\"166\" y=\"14\">C</text><text x=\"14\" y=\"12\">D</text></g></svg>"},{"id":"17","topic":16,"p":"Przekątna prostokąta ma 25 cm, a jeden bok 7 cm. Oblicz drugi bok, pole i obwód prostokąta.","steps":[["Ile wynosi długość drugiego boku?",["24 cm","18 cm","32 cm","576 cm"],null,"√(25² − 7²) = √576 = 24 cm."],["Ile wynosi pole?",["168 cm²","62 cm²","336 cm²","31 cm²"],null,"7 · 24 = 168 cm²."],["Ile wynosi obwód?",["62 cm","31 cm","64 cm","168 cm"],null,"2 · (7 + 24) = 62 cm."]]}]]</script>
+<script>
+'use strict';
+const [topics, bank] = JSON.parse(document.querySelector('#bank').textContent);
+const task = document.querySelector('#task');
+const progress = document.querySelector('#progress');
+const content = document.querySelector('#content');
+const menu = document.querySelector('#menu');
+let deck, position, index, completed, missedStages, retry, firstTry, attempts;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[char]);
+const math = value => escapeHtml(value).replace(/([0-9]+|□)\/([0-9]+|□)/g,
+  (_, top, bottom) => `<span class="frac" role="math" aria-label="${top} przez ${bottom}"><span aria-hidden="true">${top}</span><span aria-hidden="true">${bottom}</span></span>`);
+const shuffle = values => {
+  const copy = values.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+function home() {
+  task.textContent = 'Figury geometryczne na płaszczyźnie';
+  progress.textContent = 'Klasa VIII';
+  menu.hidden = true;
+  content.innerHTML = `<div class="actions">
+    <button class="primary" data-topic="" type="button">Cały dział · 19 zadań</button>
+    
+    </div><h2>Wybierz temat</h2><div class="topic-list">${topics.map((name,i) =>
+      `<button data-topic="${i}" type="button">${String(i+1).padStart(2,'0')}. ${escapeHtml(name)}</button>`).join('')}</div>`;
+  for (const button of content.querySelectorAll('[data-topic]')) button.onclick = () => {
+    const topic = button.dataset.topic;
+    start(topic === '' ? bank : bank.filter(item => item.topic === Number(topic)));
+  };
+  const full = content.querySelector('[data-topic=""]');
+  if (full) full.focus();
+}
+function start(items) {
+  deck = items;
+  position = 0;
+  retry = [];
+  firstTry = attempts = 0;
+  menu.hidden = false;
+  nextTask();
+}
+function nextTask() {
+  completed = [];
+  missedStages = new Set();
+  index = 0;
+  stage();
+}
+function history() {
+  return completed.length
+    ? `<div class="history"><h3>Zatwierdzone kroki</h3><ol>${completed.map(line => `<li>${math(line)}</li>`).join('')}</ol></div>`
+    : '';
+}
+function stage() {
+  const item = deck[position];
+  const [question, choices, , note] = item.steps[index];
+  task.innerHTML = math(item.p);
+  progress.textContent = `Zadanie ${item.id} · etap ${index + 1}/${item.steps.length}`;
+  const order = shuffle([0,1,2,3]);
+  content.innerHTML = `${item.diagram || ''}${history()}<h2 id="question" tabindex="-1">${math(question)}</h2>
+    <div class="options">${order.map((choice,i) => `<button type="button" data-answer="${choice}">${'ABCD'[i]}. ${math(choices[choice])}</button>`).join('')}</div>
+    <p id="feedback" role="status"></p><div class="actions" id="actions">${backButton(index > 0)}</div>`;
+  bindBack();
+  const buttons = [...content.querySelectorAll('[data-answer]')];
+  const feedback = document.querySelector('#feedback');
+  for (const button of buttons) button.onclick = () => {
+    if (button.dataset.answer !== '0') {
+      missedStages.add(index);
+      button.classList.add('bad');
+      button.disabled = true;
+      feedback.textContent = 'Spróbuj ponownie.';
+      return;
+    }
+    buttons.forEach(answer => { answer.disabled = true; });
+    button.classList.add('good');
+    completed.push(note);
+    document.querySelector('#back').hidden = false;
+    feedback.innerHTML = '✓ ' + math(note);
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'primary';
+    next.textContent = index + 1 < item.steps.length ? 'Następny etap' : 'Pokaż rozwiązanie';
+    next.onclick = () => { index++; if (index < item.steps.length) stage(); else solved(); };
+    document.querySelector('#actions').append(next);
+    next.focus();
+  };
+  window.scrollTo(0,0);
+  document.querySelector('#question').focus({preventScroll:true});
+}
+function backButton(visible) {
+  return `<button type="button" id="back"${visible ? '' : ' hidden'}>Cofnij etap</button>`;
+}
+function bindBack() {
+  document.querySelector('#back').onclick = () => {
+    index = completed.length > index ? index : index - 1;
+    completed.length = index;
+    stage();
+  };
+}
+function solved() {
+  progress.textContent = `Zadanie ${deck[position].id} · rozwiązane`;
+  content.innerHTML = `${history()}<div class="actions">${backButton(true)}<button id="next" class="primary" type="button">${position + 1 < deck.length ? 'Następne zadanie' : 'Podsumowanie'}</button></div>`;
+  bindBack();
+  document.querySelector('#next').onclick = () => {
+    attempts += completed.length;
+    firstTry += completed.length - missedStages.size;
+    if (missedStages.size) retry.push(deck[position]);
+    position++;
+    if (position < deck.length) nextTask();
+    else summary();
+  };
+  document.querySelector('#next').focus();
+}
+function summary() {
+  task.textContent = 'Koniec treningu';
+  progress.textContent = 'Klasa VIII';
+  content.innerHTML = `<h2>Ukończone zadania: ${deck.length}/${deck.length}</h2>
+    <p>Etapy za pierwszym razem: ${firstTry}/${attempts}</p>
+    <p>Zadania do powtórki: ${retry.length}</p>
+    <div class="actions">${retry.length ? '<button id="retry" class="primary" type="button">Powtórz zadania z błędami</button>' : ''}
+    <button id="restart" type="button">Nowy trening</button></div>`;
+  const retryButton = document.querySelector('#retry');
+  if (retryButton) retryButton.onclick = () => start(shuffle(retry));
+  document.querySelector('#restart').onclick = home;
+  task.focus();
+}
+menu.onclick = home;
+document.addEventListener('keydown', event => {
+  if (event.target.tagName === 'SELECT' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const options = [...content.querySelectorAll('[data-answer]')];
+  const key = event.key === 'Unidentified' || !event.key ? ({39:'ArrowRight',38:'ArrowUp',40:'ArrowDown',404:'ColorF1Green'}[event.keyCode] || event.key) : event.key;
+  if (/^[1-4]$/.test(key) && options[Number(key)-1] && !event.repeat) {
+    event.preventDefault();
+    options[Number(key)-1].click();
+  }
+  if (!['ArrowDown','ArrowUp','ArrowRight','ColorF1Green'].includes(key)) return;
+  const buttons = [...document.querySelectorAll('button:not(:disabled):not([hidden])')];
+  if (!buttons.length) return;
+  event.preventDefault();
+  const current = buttons.indexOf(document.activeElement);
+  if (['ArrowRight','ColorF1Green'].includes(key)) {
+    if (!event.repeat && current >= 0) buttons[current].click();
+    else if (current < 0) (options.find(button => !button.disabled) || buttons[0]).focus();
+    return;
+  }
+  const shift = key === 'ArrowDown' ? 1 : -1;
+  buttons[current < 0 ? Math.max(0,buttons.indexOf(options.find(button => !button.disabled))) : (current + shift + buttons.length) % buttons.length].focus();
+});
+home();
+</script>
+</body>
+</html>
